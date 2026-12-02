@@ -58,14 +58,7 @@ function analisaJam(){
   let html = "";
   jamData.forEach(d=>{
     let h = hitung(d.arah);
-    html += `<div style="background:#000;border:1px solid ${d.warna};border-radius:10px;padding:10px;margin:8px 0;text-align:left">
-    <b>${d.jam} WIB - ${d.sesi}</b><br>
-    <span style="color:${d.warna};font-weight:bold;font-size:13px">${d.arah} | ${d.status}</span>
-    <div style="display:flex;justify-content:space-between;margin-top:8px;text-align:center;border-top:1px solid #333;padding-top:8px">
-    <div>ENTRY<br><b style="color:#fff">$${h.entry}</b></div>
-    <div>SL<br><b style="color:red">$${h.sl}</b></div>
-    <div>TP<br><b style="color:#00ff88">$${h.tp}</b></div>
-    </div></div>`;
+    html += `<div style="background:#000;border:1px solid ${d.warna};border-radius:10px;padding:10px;margin:8px 0;text-align:left"><b>${d.jam} WIB - ${d.sesi}</b><br><span style="color:${d.warna};font-weight:bold;font-size:13px">${d.arah} | ${d.status}</span><div style="display:flex;justify-content:space-between;margin-top:8px;text-align:center;border-top:1px solid #333;padding-top:8px"><div>ENTRY<br><b style="color:#fff">$${h.entry}</b></div><div>SL<br><b style="color:red">$${h.sl}</b></div><div>TP<br><b style="color:#00ff88">$${h.tp}</b></div></div></div>`;
   });
   html += `<p style="font-size:11px;color:#aaa">Harga acuan Chart BTC INDO: $${harga.toFixed(2)} | SL $1 | TP $2</p>`;
   document.getElementById('jamTable').innerHTML = html;
@@ -82,14 +75,10 @@ async function autoHarga(){
   let p = 0;
   try{ let r = await fetch('https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT'); let d = await r.json(); p = parseFloat(d.price); }catch(e){}
   if(!p){ try{ let r = await fetch('https://api.bybit.com/v5/market/tickers?category=spot&symbol=BTCUSDT'); let d = await r.json(); p = parseFloat(d.result.list[0].lastPrice); }catch(e){} }
-  if(!p){ try{ let r = await fetch('https://api.kraken.com/0/public/Ticker?pair=XBTUSD'); let d = await r.json(); let k = Object.keys(d.result)[0]; p = parseFloat(d.result[k].c[0]); }catch(e){} }
-  if(!p){ try{ let r = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd'); let d = await r.json(); p = parseFloat(d['bitcoin'].usd); }catch(e){} }
   if(p > 1000){
     document.getElementById('hargaNow').value = p.toFixed(1);
     document.getElementById('liveText').innerHTML = '● LIVE BTC INDO: $' + p.toFixed(2) + ' - Auto 10 Detik';
     analisaJam();
-  } else {
-    document.getElementById('liveText').innerHTML = '● LIVE BTC: Internet lemot - Klik HITUNG manual';
   }
 }
 setTimeout(autoHarga, 1000);
